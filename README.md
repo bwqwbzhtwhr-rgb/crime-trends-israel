@@ -1,7 +1,5 @@
 # Crime Trends in Israel | 2023–2025
 
-> **Status:** in progress. All eight data elements, the filters, and the drill-down work. Publishing remains.
-
 An interactive, single-screen dashboard about recorded offenses in Israel, created as an individual assignment in the BI and Data Visualization course.
 
 **Audience:** district commanders, crime analysts, and senior decision-makers in the Israel Police.

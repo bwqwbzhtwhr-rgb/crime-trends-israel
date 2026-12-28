@@ -1,8 +1,8 @@
 # Design Decisions
 
-For each decision, Claude presented options with advantages and disadvantages, and the student chose one. The rationale texts were drafted by Claude and should be reviewed by the student.
+For each decision, Claude presented options with advantages and disadvantages, and the student chose one. The rationale texts were drafted by Claude.
 
-## Dashboard objective (draft)
+## Dashboard objective
 
 This dashboard helps district commanders, crime analysts, and senior decision-makers in the Israel Police see how recorded offenses changed between 2023 and 2025. It supports decisions about which offense types and districts need closer review, and where to investigate the causes of unusual changes.
 
@@ -18,7 +18,7 @@ This dashboard helps district commanders, crime analysts, and senior decision-ma
 | 6a | Chart titles | A descriptive title plus an insight line calculated from the filtered data | Insights stay correct under any filter |
 | 6b | Axes | The trend axis is shortened and labeled as such; bar charts always start at zero | The trend is readable and the scale is disclosed |
 
-**Number of elements:** 8 data elements (4 KPI cards, 3 charts, 1 table) plus 3 interactive filters. Each KPI card shows a distinct metric, and more elements would create visual clutter.
+**Number of elements:** 8 data elements (4 KPI cards, 3 charts, 1 table) plus 3 interactive filters (a fourth was added in Step 12). Each KPI card shows a distinct metric, and more elements would create visual clutter.
 
 **Planned filter behavior:** the district and category filters update the whole screen. The selected year is highlighted in the trend chart, and the selected district is highlighted in the district chart while the others stay visible for comparison. A Reset button is included as a recommendation; it is not a lecturer requirement.
 
@@ -89,6 +89,16 @@ The table's insight line was reworded to match, for example "2 of 10 flagged for
 | # | Topic | Decision | Rationale |
 |---|---|---|---|
 | 21 | Who uploads the files | The student, through the GitHub website | She wanted hands-on experience and to be able to explain the process |
+
+## Step 12: Requirements review
+
+| # | Topic | Decision | Rationale |
+|---|---|---|---|
+| 22 | Quarter filter (requested by the student) | A fourth filter: Full year (default), Q1, Q2, Q3, or Q4. A quarter is compared with the same quarter of the previous year | Users can look at a whole year or at one quarter. Comparing the same quarter avoids misleading seasonal differences |
+
+When a quarter is selected, the trend chart still shows all 12 quarters and highlights that quarter in each year.
+
+**Main card wording.** The context line was changed from "-0.2% vs. 398,635 in 2024" to "0.2% fewer than in 2024 (398,635)", so the direction is clear at a glance. The dashboard does not label changes as "good" or "bad": the data has no targets, and fewer recorded offenses does not necessarily mean less crime.
 
 ## Challenges
 

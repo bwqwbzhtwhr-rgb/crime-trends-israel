@@ -1,6 +1,6 @@
 # Data Validation
 
-Checks 1–13 were run by Claude, using Python, on read-only copies of the files. No data was changed.
+Checks 1–13, 15, and 16 were run by Claude, using Python, on read-only copies of the files. No data was changed.
 
 ## Data source
 
@@ -52,7 +52,7 @@ Values shown for 2025, all districts and categories:
 
 | Card | Value | Context |
 |---|---|---|
-| Recorded offenses | 397,825 | -0.2% vs. 398,635 in 2024 |
+| Recorded offenses | 397,825 | 0.2% fewer than in 2024 (398,635) |
 | Largest increase | +1,794 | Fraud and exploitation, +14.5% |
 | Largest decrease | -3,850 | Vehicle theft or unauthorized use, -18.0% |
 | Districts with an increase | 4 of 7 | Led by Southern, +3,292 |
@@ -106,6 +106,16 @@ These checks were done by the student herself, without AI:
 - **Excel:** she filtered the CSV to 2025, removed `Data entry error`, and summed `Record_Count`. Result: **397,825**, the same as the dashboard.
 - **Dashboard in Chrome, on her own computer:** she tested a filter and a click on a chart. Everything worked and no scrolling was needed.
 
+## Check 15: Quarter filter
+
+After the quarter filter was added, the text on the screen was compared again with a separate calculation from the CSV, for all 1,200 combinations of year, quarter (including full year), district, and category. The offense table was checked for 1,500 combinations. Mismatches: **0**.
+
+A visual check found that the category chart could stay too short after pressing Reset. This was fixed, and chart height was added to the automated checks.
+
+## Check 16: Published dashboard
+
+The dashboard on GitHub Pages was opened in a separate browser that was not signed in to the student's account. The 2025 total (397,825), filtering by the Northern district (49,135), Reset, and the single-screen view all worked. This check was made before the quarter filter was added.
+
 ## Known limitations
 
 - **Offenses, not cases.** The source files contain an identifier that repeats across rows and appears to represent a case. It is not in the combined file, so the dashboard reports recorded offenses only.
@@ -113,7 +123,3 @@ These checks were done by the student herself, without AI:
 - **Unusual quarter.** In Q4 2023, 5,069 records have no district, compared with 126–588 in every other quarter. The data does not explain why.
 - **Repeated name.** `Other offenses` is both a category (code 1200) and an offense type within Economic (code 903). Calculations must use codes, not names alone.
 - **No population data.** Counts must not be read as crime rates or as a measure of danger.
-
-## Still to be checked
-
-- Check of the published version on GitHub Pages

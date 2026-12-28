@@ -39,9 +39,11 @@ Two AI tools were used in this project, for different parts of the work.
 
 ---
 
-# Claude Code – Dashboard Development and Implementation
+# Claude – Dashboard Development and Implementation
 
-**Note:** The conversation was in Hebrew. The prompts below are English translations; Prompt 1 is condensed. The work took place in a conversation in the Claude app.
+**Note:** The conversation was in Hebrew and took place in the Claude app. The prompts below are English translations; condensed prompts are marked.
+
+## Main prompts
 
 **Prompt 1 – Project brief and working rules** (condensed)
 
@@ -59,56 +61,32 @@ Two AI tools were used in this project, for different parts of the work.
 
 > Let's do the work step by step. Attached is the dataset I chose; let's start with Step 1.
 
-*Next, the student supplied the lecturer's three documents and the original sketch.*
-
-**Prompt 3 – Decisions on design and technical structure**
-
-*Claude presented options for each decision, and the student chose among them. The choices are listed in `decisions.md`.*
-
-**Prompt 4 – Number of dashboard elements**
+**Prompt 3 – Number of dashboard elements**
 
 > I went over the lecturer's guidelines again. Since the requirement is for 8 different data elements and not 8 different charts, and each of the four KPI cards presents an independent and different metric, we will continue with the current structure of 8 data elements and 3 interactive filters. There is no need to add elements at this stage, to avoid visual clutter. During the build we will make sure that all elements appear on one screen without scrolling and follow the lecturer's design principles.
 
-**Prompt 5 – Documenting the use of AI** (condensed)
+**Prompt 4 – Documenting the use of AI** (condensed)
 
 > Add the ChatGPT prompts to the AI usage document under a separate heading, and state that they are summaries, not exact quotations. Document the prompts from our work separately. Distinguish between what was done with ChatGPT and what was done with Claude Code, and keep a reliable record of the actual process.
 
-**Prompt 6 – Layout**
+**Prompt 5 – Quarter filter** (combined from two messages)
 
-*After approving Step 5, the student received two empty layouts to compare and chose layout B, with the full-height table column.*
+> I want this to be by quarters as well. But I also want an option to see the whole year, so that users who do not want to view by quarter can view the full year.
 
-**Prompt 7 – KPI cards**
+## Decisions and approvals
 
-*The student approved Claude's plan for Step 6: embed the CSV in the dashboard, calculate the four KPI cards for 2025, and verify the results with a separate calculation.*
+Most of the work was done through short replies rather than long prompts. At each step Claude explained the plan and, where relevant, presented options with advantages and disadvantages. The student chose an option or approved the plan, and only then was it built.
 
-**Prompt 8 – Trend chart**
+| Step | What the student decided or did |
+|---|---|
+| 1 | Supplied the lecturer's documents, the data, and the original sketch |
+| 2–3 | Chose the content, filters, drill-down, titles, and technical structure |
+| 4–5 | Approved the project files; compared two empty layouts and chose one |
+| 6–7 | Approved the KPI cards; chose the insight lines and approved each chart separately |
+| 8 | Chose that clicking a district also filters the dashboard |
+| 9 | Took part in a usability check; approved clearer names and titles |
+| 10 | Chose the rule for flagging small numbers; checked the 2025 total in Excel and the dashboard in Chrome |
+| 11 | Created the GitHub repository, uploaded the files, and activated GitHub Pages |
+| 12 | Requested the quarter filter and approved the final corrections |
 
-*The student chose to show only the leading district in the KPI card, and approved building the quarterly trend chart.*
-
-**Prompt 9 – District chart**
-
-*The student chose "largest decrease" for the insight line, and the police district chart was built.*
-
-**Prompt 10 – Category chart**
-
-*The student chose how a selected category outside the top five should appear, and the category chart was built.*
-
-**Prompt 11 – Offense table**
-
-*The student chose the insight line for the table, and the top-10 offense table with flagged exceptions was built.*
-
-**Prompt 12 – Filters and interactivity**
-
-*The student chose that clicking a district should also filter the dashboard, and approved activating the filters, drill-down, and Reset button.*
-
-**Prompt 13 – Design**
-
-*The student chose a dark background for the main card, and approved clearer offense names in the cards and a clearer table title.*
-
-**Prompt 14 – Final checks**
-
-*The student chose to flag changes only when the previous year had at least 100 offenses, and approved the final checks.*
-
-**Prompt 15 – Publishing**
-
-*The student confirmed her manual checks and chose to upload the project to GitHub herself, with step-by-step guidance from Claude.*
+All decisions and their rationale are listed in `decisions.md`.

@@ -2,6 +2,8 @@
 
 An interactive, single-screen dashboard about recorded offenses in Israel, created as an individual assignment in the BI and Data Visualization course.
 
+**Live dashboard:** https://bwqwbzhtwhr-rgb.github.io/crime-trends-israel/
+
 **Audience:** district commanders, crime analysts, and senior decision-makers in the Israel Police.
 
 This is a student project. It is not an official Israel Police product.

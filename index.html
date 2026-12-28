@@ -19,7 +19,7 @@
 * { box-sizing: border-box; margin: 0; }
 body {
   height: 100vh;
-  min-height: 600px;
+  min-height: 560px;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: var(--gap);
@@ -58,7 +58,7 @@ header p { font-size: 13px; color: #c9d8e6; }
 :focus-visible { outline: 3px solid #7fb2e6; outline-offset: 1px; }
 
 /* ---------- KPI cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding: 0 20px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding: 0 20px; }
 .card, .panel { background: var(--panel); border-radius: 6px; }
 .card { padding: 10px 16px; }
 .card h2 { font-size: 13px; font-weight: 600; }
@@ -76,7 +76,7 @@ header p { font-size: 13px; color: #c9d8e6; }
 /* ---------- Chart and table panels ---------- */
 .panels { min-height: 0; display: grid; gap: var(--gap); padding: 0 20px; }
 .panels {
-  grid-template: "trend trend table" minmax(0, 1fr) "district categories table" minmax(0, 1fr) / 1fr 1fr 1.2fr;
+  grid-template: "trend trend table" minmax(0, 1fr) "district categories table" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
 }
 #trend { grid-area: trend; }
 #district { grid-area: district; }
@@ -87,6 +87,7 @@ header p { font-size: 13px; color: #c9d8e6; }
 .panel .insight { font-size: 13px; color: var(--muted); min-height: 1.35em; margin-bottom: 6px; }
 
 .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.heading h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
 #back { padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; white-space: nowrap; cursor: pointer; }
 
@@ -143,6 +144,36 @@ header p { font-size: 13px; color: #c9d8e6; }
 
 footer { padding: 0 20px 10px; font-size: 12px; color: var(--muted); }
 
+/* Narrow computer windows: keep everything on one line and one screen */
+@media (max-width: 1200px) {
+  header { gap: 12px; }
+  .filters { gap: 8px; }
+  .filters select { min-width: 0; width: 140px; }
+  .hint { display: none; }
+  .card, .panel { padding-left: 12px; padding-right: 12px; }
+  .card .context { font-size: 12px; }
+  .panel h2 { font-size: 15px; white-space: nowrap; }
+  .panel .insight { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #category-chart text { font-size: 11px; }
+  .row { font-size: 13px; grid-template-columns: 22px minmax(0, 1fr) 52px 84px; }
+  footer { font-size: 11px; }
+}
+
+@media (max-width: 1320px) { .panel h2 { font-size: 15px; white-space: nowrap; } }
+
+/* Low windows: a tighter header and cards leave room for the charts */
+@media (max-height: 640px) and (min-width: 901px) {
+  :root { --gap: 8px; }
+  header { padding-top: 6px; padding-bottom: 6px; }
+  .filters label { gap: 1px; }
+  .filters select, .filters button { height: 28px; }
+  .card { padding-top: 6px; padding-bottom: 6px; }
+  .card .value { font-size: 22px; line-height: 1.2; }
+  .panel { padding-top: 7px; padding-bottom: 7px; }
+  .panel .insight { margin-bottom: 3px; }
+  footer { padding-bottom: 6px; }
+}
+
 /* Small screens: stack the panels and allow scrolling */
 @media (max-width: 900px) {
   body { height: auto; display: block; }
@@ -150,6 +181,8 @@ footer { padding: 0 20px 10px; font-size: 12px; color: var(--muted); }
   .filters { flex-wrap: wrap; margin-top: 10px; }
   .cards, .panels { display: grid; grid-template: none; grid-template-columns: 1fr; margin: 12px 0; }
   .panel { grid-area: auto !important; min-height: 280px; }
+  .panel h2, .panel .insight { white-space: normal; }
+  footer { font-size: 12px; }
 }
 </style>
 </head>
@@ -10266,6 +10299,7 @@ function showCategories() {
   const picked = shown.find(c => c.code === state.category);
   // Titles are set first, because their height decides how much room the chart has.
   document.getElementById("category-title").textContent = replaced ? `Top four categories and ${picked.name}` : "Top five categories";
+  document.getElementById("category-title").title = document.getElementById("category-title").textContent;
   document.getElementById("category-insight").textContent =
     !sum ? "No recorded offenses"
     : picked ? `${picked.name}: ${(picked.now / sum * 100).toFixed(1)}% of the total`
@@ -10349,6 +10383,7 @@ function showOffenses() {
   const flags = types.filter(isFlagged).length;
   const category = state.category ? rows.find(r => r.categoryCode === state.category).category : "All categories";
   document.getElementById("offense-title").textContent = "Most common offense types: " + category;
+  document.getElementById("offense-title").title = "Most common offense types: " + category;
   document.getElementById("offense-insight").textContent =
     !types.length ? "No recorded offenses"
     : flags ? `${flags} of ${types.length} flagged for a change of ${FLAG_LIMIT}% or more`

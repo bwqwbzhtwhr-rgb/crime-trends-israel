@@ -95,7 +95,7 @@ Checks 6–12 were repeated after the design changes in Step 9, with no mismatch
 
 The text shown in the finished dashboard was read from the page and compared with a separate calculation from the CSV, for all 240 filter combinations. This covered the four cards, all 12 quarters, the district and category charts, the insight lines, and the flags. The offense table was checked the same way for 300 combinations. Mismatches: **0**.
 
-**Screen sizes.** No scrolling is needed in browser windows from 1280 x 600 up to 2560 x 1300. On a phone, the panels are stacked and the page scrolls; the dashboard is designed for computer screens.
+**Screen sizes.** No horizontal or vertical scrolling is needed in browser windows from 1000 x 560 up to 2560 x 1300. In narrow windows, some long names and titles are shortened with "..." and shown in full when pointing at them. On a phone, the panels are stacked and the page scrolls; the dashboard is designed for computer screens.
 
 **Browser.** These checks were run in Chromium, the engine behind Chrome and Edge. Firefox and Safari were not available for testing.
 

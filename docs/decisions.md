@@ -74,7 +74,7 @@ Clicking a selected bar again clears it. The "Districts with an increase" card a
 
 **Usability finding.** The student was asked which Property offense in the Northern district increased most in 2025. She answered "Malicious property damage", which is the most common offense and the one with the largest decrease. The correct answer was "Extortion" (+184). Decisions 18 and 19 were proposed by Claude and approved by the student to make the difference between "most common" and "changed most" clearer.
 
-**Design check.** Palette: navy, blue, orange (exceptions only), and gray-blue neutrals. All text has a contrast ratio of at least 4.8:1, and the smallest text is 12 px. The gray trend line was darkened, and the main card now also flags changes of 10% or more, like the rest of the dashboard.
+**Design check.** Palette: navy, blue, orange (exceptions only), and gray-blue neutrals. All text has a contrast ratio of at least 4.8:1, and the smallest text is 12 px (11 px in narrow windows). The gray trend line was darkened, and the main card now also flags changes of 10% or more, like the rest of the dashboard.
 
 ## Step 10: Final checks
 
@@ -99,6 +99,8 @@ The table's insight line was reworded to match, for example "2 of 10 flagged for
 When a quarter is selected, the trend chart still shows all 12 quarters and highlights that quarter in each year.
 
 **Main card wording.** The context line was changed from "-0.2% vs. 398,635 in 2024" to "0.2% fewer than in 2024 (398,635)", so the direction is clear at a glance. The dashboard does not label changes as "good" or "bad": the data has no targets, and fewer recorded offenses does not necessarily mean less crime.
+
+**Narrow and low windows.** The longer card text caused sideways scrolling in windows about 1,040 px wide. The layout was adjusted for narrow and low windows; the design on regular laptop and desktop screens did not change.
 
 ## Challenges
 

@@ -5,13 +5,13 @@ Two AI tools were used in this project, for different parts of the work.
 | Tool | Used for |
 |---|---|
 | ChatGPT | Topic and dataset selection, combining and translating the data, initial planning, original sketch |
-| Claude | Data validation, review against the guidelines, design decisions, technical plan, dashboard development and testing |
+| Claude | Data validation, review against the guidelines, design suggestions and implementation of the student's design decisions, technical plan, dashboard development and testing |
 
 ---
 
 # ChatGPT – Data Preparation and Dashboard Planning
 
-**Note:** The work with ChatGPT was a gradual conversation of questions, consultation, and joint decisions. The prompts below are an English **summary of the original prompts, not exact quotations**. They were provided by the student.
+**Note:** The work with ChatGPT was a gradual conversation of questions, consultation, and joint decisions. The prompts below are an English **summary of the original prompts, not exact quotations**. The summaries were prepared with ChatGPT’s assistance and provided to Claude by the student.
 
 **Prompt 1 – Understanding the Assignment**
 
@@ -68,6 +68,8 @@ Two AI tools were used in this project, for different parts of the work.
 **Prompt 4 – Documenting the use of AI** (condensed)
 
 > Add the ChatGPT prompts to the AI usage document under a separate heading, and state that they are summaries, not exact quotations. Document the prompts from our work separately. Distinguish between what was done with ChatGPT and what was done with Claude Code, and keep a reliable record of the actual process.
+
+*Clarification: "Claude Code" is the wording of the original prompt. The work itself took place in the Claude app.*
 
 **Prompt 5 – Quarter filter** (combined from two messages)
 
